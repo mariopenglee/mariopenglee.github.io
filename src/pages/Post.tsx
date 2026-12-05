@@ -53,6 +53,16 @@ const DEMOS: Record<string, () => JSX.Element> = {
       ]}
     />
   ),
+  'ioi-levels': () => (
+    <Layers
+      caption="three layers of interpretability, mapped onto how we study people"
+      rows={[
+        { label: 'behavior', note: 'psychology: treat the model as a black box, vary inputs, characterize what it does' },
+        { label: 'circuits', note: 'cognitive science: name the mechanism, the heads and the information flow' },
+        { label: 'single neurons', note: 'neuroscience: the wiring underneath' },
+      ]}
+    />
+  ),
   'psych-levels': () => (
     <Layers
       caption="three levels of psychology-driven agent design, from one agent to a team"
