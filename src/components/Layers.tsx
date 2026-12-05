@@ -1,18 +1,27 @@
+import { useState } from 'react';
 import './manifold.css';
 
 // A static stacked diagram: one row per layer, a label and a short note.
 // Used by talk recaps to redraw a slide's structure in the site's style.
-export default function Layers({
-  caption,
-  rows,
-}: {
-  caption: string;
-  rows: Array<{ label: string; note: string }>;
-}) {
+// Pass views instead of rows to get a toggle between several stacks.
+type Row = { label: string; note: string };
+export default function Layers({ caption, rows, views }: { caption: string; rows?: Row[]; views?: Record<string, Row[]> }) {
+  const keys = Object.keys(views ?? {});
+  const [k, setK] = useState(keys[0]);
+  if (views) rows = views[k];
   return (
     <figure className="mt-demo" style={{ margin: '2rem 0' }}>
+      {views && (
+        <div className="mt-seg" style={{ marginBottom: '1rem' }}>
+          {keys.map((x) => (
+            <button key={x} className={x === k ? 'on' : ''} onClick={() => setK(x)}>
+              {x}
+            </button>
+          ))}
+        </div>
+      )}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        {rows.map((r, i) => (
+        {rows!.map((r, i) => (
           <div
             key={r.label}
             style={{
