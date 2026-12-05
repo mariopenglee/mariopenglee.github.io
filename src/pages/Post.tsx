@@ -5,7 +5,8 @@ import ManifoldTiling from '../components/ManifoldTiling';
 import BlockFactorization from '../components/BlockFactorization';
 import NameDraw from '../components/NameDraw';
 import CycleCritic from '../components/CycleCritic';
-import IoiPerturb from '../components/IoiPerturb';
+import Bars from '../components/Bars';
+import * as IOI from '../data/ioiCharts';
 import KidsGap from '../components/KidsGap';
 import TerminalTyping from '../components/TerminalTyping';
 import BeliefRepo from '../components/BeliefRepo';
@@ -28,7 +29,13 @@ const DEMOS: Record<string, () => JSX.Element> = {
   'block-factorization': () => <BlockFactorization />,
   'name-draw': () => <NameDraw />,
   'cycle-critic': () => <CycleCritic />,
-  'ioi-perturb': () => <IoiPerturb />,
+  'ioi-quintiles': () => <Bars {...IOI.quintiles} />,
+  'ioi-tug': () => <Bars {...IOI.tug} />,
+  'ioi-order': () => <Bars {...IOI.order} />,
+  'ioi-four': () => <Bars {...IOI.four} />,
+  'ioi-phrase': () => <Bars {...IOI.phrase} />,
+  'ioi-repetition': () => <Bars {...IOI.repetition} />,
+  'ioi-circuit': () => <Layers {...IOI.circuit} />,
   'kids-gap': () => <KidsGap />,
   'terminal-typing': () => <TerminalTyping />,
   'belief-repo': () => <BeliefRepo />,
