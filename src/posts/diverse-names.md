@@ -62,7 +62,10 @@ which name comes to mind first, and that's pretty hard to train away.
 Changing the default seems much easier than changing the person. I'd be
 curious whether the same move works for other defaults in teaching
 materials (example cities, job titles), probably interesting to check how
-much the examples in a course actually shift once the generator is in use.
+much the examples in a course actually shift once the generator is in use. Interpretability has the same
+default, for what it's worth: the standard test of GPT-2's
+[indirect object identification circuit](#/blog/gpt2-ioi) starts from "When
+John and Mary went to the store".
 
 The paper is in the
 [*Proceedings of the LSA*](https://journals.linguisticsociety.org/proceedings/index.php/PLSA/article/view/5541)
